@@ -1,7 +1,7 @@
 ShopSphere – E-Commerce Web Application
 ShopSphere is a responsive e-commerce web application designed to provide users with a simple and convenient online shopping experience. It features product browsing, search, shopping cart functionality, wishlist management, and customer information collection using Google Apps Script and Google Sheets.
 🌐 Live Website
-ShopSphere – Visit Website
+https://codealphatask-phi.vercel.app/
 ✨ Features
 - Responsive and user-friendly interface.
 - Product categories and featured products.
