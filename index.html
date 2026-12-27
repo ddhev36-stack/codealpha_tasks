@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#172653">
+  <title>ShopSphere | Everything You Need</title>
+  <meta name="description" content="Discover quality products, explore collections and enjoy a seamless online shopping experience with ShopSphere.">
+  <style>
+    :root {
+      --navy: #172653;
+      --navy-dark: #101d45;
+      --orange: #ff8a00;
+      --ink: #17233d;
+      --muted: #68758c;
+      --line: #e3e9f2;
+      --pale: #f5f8fc;
+      --white: #fff;
+      --radius: 15px;
+      --shadow: 0 8px 24px rgba(23, 38, 83, .07);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: #fff;
+      line-height: 1.5;
+    }
+    button, input { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
+    .site-header {
+      height: 76px; display: flex; align-items: center; position: sticky; top: 0; z-index: 20;
+      background: rgba(255,255,255,.96); border-bottom: 1px solid var(--line); backdrop-filter: blur(14px);
+    }
+    .nav { display: flex; align-items: center; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 800; color: var(--navy); white-space: nowrap; letter-spacing: -.4px; }
+    .brand-mark { width: 31px; height: 31px; border-radius: 9px; background: var(--navy); color: white; display: grid; place-items: center; font-size: 17px; }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 13px; color: #33415d; }
+    .nav-links a:hover { color: var(--orange); }
+    .search { margin-left: auto; display: flex; align-items: center; gap: 9px; max-width: 300px; width: 100%; border: 1px solid var(--line); background: #f8fafd; padding: 10px 13px; border-radius: 999px; }
+    .search input { border: 0; outline: 0; background: transparent; width: 100%; font-size: 12px; color: var(--ink); }
+    .nav-actions { display: flex; gap: 10px; align-items: center; }
+    .icon-btn { border: 1px solid var(--line); background: white; color: var(--navy); border-radius: 50%; width: 38px; height: 38px; cursor: pointer; position: relative; }
+    .cart-count { position: absolute; top: -5px; right: -4px; background: var(--orange); color: white; border-radius: 20px; font-size: 10px; min-width: 17px; padding: 1px 4px; }
+    .btn { border: 0; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 18px; border-radius: 8px; cursor: pointer; font-weight: 650; font-size: 13px; transition: transform .2s, background .2s, box-shadow .2s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--navy); color: white; }
+    .btn-primary:hover { background: var(--navy-dark); box-shadow: 0 7px 16px rgba(23,38,83,.18); }
+    .btn-orange { background: var(--orange); color: #1d2434; }
+    .btn-orange:hover { background: #ff9c26; }
+    .btn-outline { background: white; border: 1px solid var(--line); color: var(--navy); }
+    .menu-toggle { display: none; }
+    .hero { background: linear-gradient(110deg,#f7f9fd 0%,#f2f6fb 100%); padding: 54px 0 60px; }
+    .hero-grid { display: grid; grid-template-columns: .95fr 1.05fr; align-items: center; gap: 48px; }
+    .eyebrow { color: var(--orange); text-transform: uppercase; font-size: 11px; font-weight: 800; letter-spacing: 1.5px; margin: 0 0 13px; }
+    h1 { color: var(--navy); font-size: clamp(38px,5vw,60px); line-height: 1.06; letter-spacing: -2.2px; margin: 0 0 18px; max-width: 570px; }
+    .hero-copy { color: #64718a; max-width: 480px; font-size: 15px; margin: 0 0 23px; }
+    .hero-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+    .trust-row { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 28px; font-size: 11px; color: #52617c; }
+    .trust-row span { display: flex; align-items: center; gap: 6px; }
+    .hero-image { height: 355px; border-radius: 22px; overflow: hidden; background: #e9eef5; box-shadow: var(--shadow); }
+    .hero-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    section { padding: 62px 0; }
+    .section-head { margin-bottom: 25px; }
+    .section-head h2 { margin: 0 0 5px; color: var(--navy); font-size: clamp(25px,3vw,32px); letter-spacing: -.8px; }
+    .section-head p { margin: 0; color: var(--muted); font-size: 13px; }
+    .soft-section { background: #f7f9fc; }
+    .category-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; }
+    .category-card { border: 1px solid var(--line); background: white; border-radius: 13px; overflow: hidden; transition: transform .2s, box-shadow .2s; }
+    .category-card:hover, .product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .category-card img { width: 100%; height: 155px; display: block; object-fit: cover; background: #edf1f6; }
+    .category-info { display: flex; align-items: center; justify-content: space-between; padding: 13px 14px; }
+    .category-info h3 { margin: 0; font-size: 14px; }
+    .category-info a { color: var(--navy); font-size: 12px; font-weight: 700; }
+    .category-info a:hover { color: var(--orange); }
+    .product-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; }
+    .product-card { position: relative; border: 1px solid var(--line); background: white; border-radius: 14px; padding: 12px; transition: transform .2s, box-shadow .2s; min-width: 0; }
+    .product-image { position: relative; height: 205px; border-radius: 10px; overflow: hidden; background: #f0f3f7; }
+    .product-image img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; display: block; }
+    .discount { position: absolute; top: 10px; left: 10px; border-radius: 5px; padding: 4px 7px; background: #fff0df; color: #b75b00; font-size: 10px; font-weight: 800; }
+    .wishlist { position: absolute; top: 9px; right: 9px; border: 0; background: white; color: var(--navy); border-radius: 50%; width: 29px; height: 29px; cursor: pointer; box-shadow: 0 2px 8px #17265315; }
+    .rating { color: #f28a00; font-size: 11px; margin: 10px 0 3px; }
+    .rating span { color: var(--muted); margin-left: 4px; }
+    .product-card h3 { margin: 0 0 5px; font-size: 14px; }
+    .price { font-size: 14px; font-weight: 800; color: var(--navy); }
+    .old-price { color: #8993a5; text-decoration: line-through; font-size: 10px; font-weight: 500; margin-left: 6px; }
+    .add-cart { width: 100%; margin-top: 12px; padding: 10px; font-size: 12px; }
+    .promo { padding: 0; }
+    .promo-banner { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; border-radius: 18px; background: var(--navy); color: white; min-height: 250px; }
+    .promo-copy { padding: 38px; align-self: center; }
+    .promo-copy h2 { margin: 0 0 10px; font-size: clamp(25px,3vw,34px); line-height: 1.12; }
+    .promo-copy p { color: #d5dced; font-size: 13px; margin: 0 0 20px; }
+    .promo-banner img { width: 100%; height: 100%; min-height: 250px; object-fit: cover; }
+    .benefit-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; }
+    .benefit { background: white; border: 1px solid var(--line); border-radius: 13px; padding: 22px 18px; }
+    .benefit-icon { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: #eef1ff; color: var(--navy); font-size: 18px; margin-bottom: 13px; }
+    .benefit:nth-child(even) .benefit-icon { background: #fff0e4; color: #bd5b00; }
+    .benefit h3 { margin: 0 0 5px; font-size: 14px; }
+    .benefit p { margin: 0; font-size: 12px; color: var(--muted); }
+    .testimonial-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .testimonial { border: 1px solid var(--line); border-radius: 13px; background: #f8fafd; padding: 20px; }
+    .customer { display: flex; gap: 11px; align-items: center; }
+    .avatar { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; background: #e4eaf2; }
+    .customer strong { display: block; font-size: 13px; }
+    .customer small { color: var(--muted); font-size: 10px; }
+    .stars { color: #f28a00; letter-spacing: 1px; font-size: 13px; margin: 12px 0 7px; }
+    .testimonial p { margin: 0; font-size: 12px; color: #58657c; }
+    .form-section { background: #f5f8fc; text-align: center; }
+    .form-wrap { max-width: 760px; margin: 0 auto; }
+    .form-wrap .section-head { margin-bottom: 22px; }
+    .customer-form { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; text-align: left; }
+    .field label { display: block; font-size: 11px; font-weight: 700; color: #45536c; margin: 0 0 6px 3px; }
+    .field input { width: 100%; padding: 13px 14px; border: 1px solid #dce4ef; border-radius: 8px; outline: none; background: white; color: var(--ink); font-size: 13px; }
+    .field input:focus { border-color: #8095d2; box-shadow: 0 0 0 3px #17265312; }
+    .form-submit { grid-column: 1 / -1; justify-self: center; min-width: 170px; margin-top: 5px; }
+    .form-message { min-height: 22px; margin: 12px 0 0; font-size: 12px; color: var(--navy); }
+    .form-note { color: #8490a4; font-size: 10px; margin-top: 8px; }
+    footer { background: var(--navy); color: white; padding: 42px 0 24px; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1.2fr 1fr; gap: 35px; }
+    footer .brand { color: white; margin-bottom: 13px; }
+    footer .brand-mark { background: var(--orange); color: var(--navy); }
+    .footer-about p { max-width: 220px; color: #c7d0e3; font-size: 12px; }
+    .footer-col h3 { font-size: 13px; margin: 3px 0 14px; }
+    .footer-col a { display: block; color: #c7d0e3; font-size: 11px; margin: 9px 0; }
+    .footer-col a:hover { color: white; }
+    .copyright { border-top: 1px solid #ffffff22; margin-top: 30px; padding-top: 18px; text-align: center; color: #bdc8dd; font-size: 10px; }
+    .empty-cart { color: var(--muted); font-size: 13px; padding: 15px 0; }
+    .cart-panel { position: fixed; inset: 0 0 0 auto; width: min(390px,100%); background: white; z-index: 50; box-shadow: -12px 0 40px #101d4525; padding: 24px; transform: translateX(110%); transition: transform .25s; overflow-y: auto; }
+    .cart-panel.open { transform: translateX(0); }
+    .cart-top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 15px; }
+    .cart-top h2 { margin: 0; color: var(--navy); font-size: 21px; }
+    .cart-close { border: 0; background: #f0f3f8; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; }
+    .cart-line { display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+    .cart-line small { display: block; color: var(--muted); }
+    .cart-line button { border: 0; color: #b44b36; background: transparent; cursor: pointer; }
+    .cart-total { display: flex; justify-content: space-between; font-weight: 800; color: var(--navy); margin: 20px 0; }
+    .cart-overlay { position: fixed; inset: 0; z-index: 40; background: #0b153a66; opacity: 0; visibility: hidden; transition: .2s; }
+    .cart-overlay.show { opacity: 1; visibility: visible; }
+    @media (max-width: 900px) {
+      .nav { gap: 16px; } .nav-links { gap: 12px; } .search { max-width: 220px; }
+      .hero-grid { gap: 28px; } .product-image { height: 175px; }
+      .category-grid, .benefit-grid { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 680px) {
+      .container { width: min(100% - 32px, 520px); }
+      .site-header { height: 66px; }
+      .nav { justify-content: space-between; }
+      .menu-toggle { display: inline-grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--line); background: white; border-radius: 8px; color: var(--navy); }
+      .nav-links { display: none; position: absolute; top: 65px; left: 0; right: 0; background: white; border-bottom: 1px solid var(--line); padding: 16px 24px; flex-direction: column; align-items: flex-start; }
+      .nav-links.open { display: flex; }
+      .search { display: none; }
+      .nav-actions { gap: 7px; }
+      .nav-actions .sign-in { display: none; }
+      .hero { padding: 42px 0; }
+      .hero-grid { grid-template-columns: 1fr; gap: 25px; }
+      h1 { font-size: 42px; }
+      .hero-image { height: 245px; }
+      section { padding: 45px 0; }
+      .category-grid { gap: 12px; }
+      .category-card img { height: 120px; }
+      .category-info { padding: 10px; }
+      .category-info h3 { font-size: 12px; }
+      .product-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+      .product-card { padding: 9px; }
+      .product-image { height: 150px; }
+      .product-card h3 { font-size: 12px; }
+      .price { font-size: 12px; }
+      .promo-banner { grid-template-columns: 1fr; }
+      .promo-copy { padding: 27px; }
+      .promo-banner img { min-height: 190px; max-height: 210px; }
+      .testimonial-grid { grid-template-columns: 1fr; }
+      .customer-form { grid-template-columns: 1fr; }
+      .form-submit { width: 100%; }
+      .footer-grid { grid-template-columns: repeat(2,1fr); gap: 25px 18px; }
+      .footer-about { grid-column: 1 / -1; }
+    }
+    @media (max-width: 380px) {
+      .brand { font-size: 14px; }
+      .category-info h3 { font-size: 11px; }
+      .product-image { height: 125px; }
+      h1 { font-size: 36px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="ShopSphere home"><span class="brand-mark">▣</span>ShopSphere</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a><a href="#shop">Shop</a><a href="#categories">Categories</a>
+        <a href="#about">About Us</a><a href="#contact">Contact</a>
+      </nav>
+      <label class="search" aria-label="Search products">⌕ <input id="searchInput" type="search" placeholder="Search products, brands and more..."></label>
+      <div class="nav-actions">
+        <button class="icon-btn" id="cartButton" aria-label="Open shopping cart">🛒<span class="cart-count" id="cartCount">0</span></button>
+        <a class="btn btn-primary sign-in" href="#customer-form">Sign In</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Welcome to ShopSphere</p>
+          <h1>Everything You Need,<br>All in One Place.</h1>
+          <p class="hero-copy">Discover quality products, explore amazing collections and enjoy a seamless online shopping experience with ShopSphere.</p>
+          <div class="hero-buttons">
+            <a class="btn btn-primary" href="#shop">Explore Products</a>
+            <a class="btn btn-orange" href="#categories">Shop Now</a>
+          </div>
+          <div class="trust-row"><span>♧ 14-Day Easy Returns</span><span>▰ Pan-India Delivery</span><span>▣ Secure Checkout</span></div>
+        </div>
+        <div class="hero-image">
+          <img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=1200&q=85" alt="Premium headphones and audio accessories">
+        </div>
+      </div>
+    </section>
+
+    <section id="categories">
+      <div class="container">
+        <div class="section-head"><h2>Shop by Category</h2><p>Browse curated collections across our most popular departments.</p></div>
+        <div class="category-grid">
+          <article class="category-card"><img src="https://images.unsplash.com/photo-1505685296765-3a2736de412f?auto=format&fit=crop&w=700&q=80" alt="Electronics collection"><div class="category-info"><h3>Electronics</h3><a href="#shop">Explore →</a></div></article>
+          <article class="category-card"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=80" alt="Fashion collection"><div class="category-info"><h3>Fashion</h3><a href="#shop">Explore →</a></div></article>
+          <article class="category-card"><img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=80" alt="Accessories collection"><div class="category-info"><h3>Accessories</h3><a href="#shop">Explore →</a></div></article>
+          <article class="category-card"><img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=700&q=80" alt="Home essentials collection"><div class="category-info"><h3>Home Essentials</h3><a href="#shop">Explore →</a></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="soft-section" id="shop">
+      <div class="container">
+        <div class="section-head"><h2>Featured Products</h2><p>Explore our handpicked collection of popular products.</p></div>
+        <div class="product-grid" id="productGrid">
+          <article class="product-card" data-name="Wireless Headphones">
+            <div class="product-image"><span class="discount">25% OFF</span><button class="wishlist" aria-label="Add headphones to wishlist">♡</button><img src="https://images.unsplash.com/photo-1505555233727-9f8b5b6b1c8a?auto=format&fit=crop&w=700&q=80" alt="Wireless headphones"></div>
+            <div class="rating">★ <span>4.7</span></div><h3>Wireless Headphones</h3><div class="price">₹1,499 <span class="old-price">₹1,999</span></div>
+            <button class="btn btn-primary add-cart" data-product="0">🛒 Add to Cart</button>
+          </article>
+          <article class="product-card" data-name="Smart Watch">
+            <div class="product-image"><span class="discount">29% OFF</span><button class="wishlist" aria-label="Add smartwatch to wishlist">♡</button><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80" alt="Smart watch"></div>
+            <div class="rating">★ <span>4.6</span></div><h3>Smart Watch</h3><div class="price">₹1,999 <span class="old-price">₹2,799</span></div>
+            <button class="btn btn-primary add-cart" data-product="1">🛒 Add to Cart</button>
+          </article>
+          <article class="product-card" data-name="Bluetooth Speaker">
+            <div class="product-image"><span class="discount">23% OFF</span><button class="wishlist" aria-label="Add speaker to wishlist">♡</button><img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=700&q=80" alt="Bluetooth speaker"></div>
+            <div class="rating">★ <span>4.5</span></div><h3>Bluetooth Speaker</h3><div class="price">₹999 <span class="old-price">₹1,299</span></div>
+            <button class="btn btn-primary add-cart" data-product="2">🛒 Add to Cart</button>
+          </article>
+          <article class="product-card" data-name="Mechanical Keyboard">
+            <div class="product-image"><span class="discount">20% OFF</span><button class="wishlist" aria-label="Add keyboard to wishlist">♡</button><img src="https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=700&q=80" alt="Mechanical keyboard"></div>
+            <div class="rating">★ <span>4.8</span></div><h3>Mechanical Keyboard</h3><div class="price">₹799 <span class="old-price">₹999</span></div>
+            <button class="btn btn-primary add-cart" data-product="3">🛒 Add to Cart</button>
+          </article>
+          <article class="product-card" data-name="Running Sneakers">
+            <div class="product-image"><span class="discount">25% OFF</span><button class="wishlist" aria-label="Add sneakers to wishlist">♡</button><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80" alt="Running sneakers"></div>
+            <div class="rating">★ <span>4.6</span></div><h3>Running Sneakers</h3><div class="price">₹1,799 <span class="old-price">₹2,399</span></div>
+            <button class="btn btn-primary add-cart" data-product="4">🛒 Add to Cart</button>
+          </article>
+          <article class="product-card" data-name="Backpack">
+            <div class="product-image"><span class="discount">24% OFF</span><button class="wishlist" aria-label="Add backpack to wishlist">♡</button><img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=80" alt="Everyday backpack"></div>
+            <div class="rating">★ <span>4.7</span></div><h3>Backpack</h3><div class="price">₹1,299 <span class="old-price">₹1,699</span></div>
+            <button class="btn btn-primary add-cart" data-product="5">🛒 Add to Cart</button>
+          </article>
+          <article class="product-card" data-name="Smart LED Lamp">
+            <div class="product-image"><span class="discount">22% OFF</span><button class="wishlist" aria-label="Add lamp to wishlist">♡</button><img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=700&q=80" alt="Smart LED desk lamp"></div>
+            <div class="rating">★ <span>4.5</span></div><h3>Smart LED Lamp</h3><div class="price">₹699 <span class="old-price">₹899</span></div>
+            <button class="btn btn-primary add-cart" data-product="6">🛒 Add to Cart</button>
+          </article>
+          <article class="product-card" data-name="Wireless Mouse">
+            <div class="product-image"><button class="wishlist" aria-label="Add mouse to wishlist">♡</button><img src="https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=700&q=80" alt="Wireless computer mouse"></div>
+            <div class="rating">★ <span>4.4</span></div><h3>Wireless Mouse</h3><div class="price">₹499</div>
+            <button class="btn btn-primary add-cart" data-product="7">🛒 Add to Cart</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="promo">
+      <div class="container">
+        <div class="promo-banner">
+          <div class="promo-copy"><h2>Upgrade Your<br>Everyday Shopping.</h2><p>Find the products you love at prices you'll appreciate.</p><a href="#shop" class="btn btn-orange">Discover More</a></div>
+          <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1200&q=80" alt="Premium technology accessories">
+        </div>
+      </div>
+    </section>
+
+    <section class="soft-section" id="about">
+      <div class="container">
+        <div class="section-head"><h2>Why Choose ShopSphere?</h2><p>Built around clarity, dependable quality, and transparent value.</p></div>
+        <div class="benefit-grid">
+          <article class="benefit"><div class="benefit-icon">✥</div><h3>Quality Products</h3><p>Carefully selected products.</p></article>
+          <article class="benefit"><div class="benefit-icon">◇</div><h3>Affordable Prices</h3><p>Great value for every purchase.</p></article>
+          <article class="benefit"><div class="benefit-icon">♧</div><h3>Easy Shopping</h3><p>Simple and convenient shopping experience.</p></article>
+          <article class="benefit"><div class="benefit-icon">♙</div><h3>Secure Ordering</h3><p>A smooth and reliable order process.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head"><h2>What Our Customers Say</h2><p>Illustrative sample testimonials showcasing the ShopSphere experience.</p></div>
+        <div class="testimonial-grid">
+          <article class="testimonial"><div class="customer"><img class="avatar" src="https://i.pravatar.cc/100?img=47" alt=""><div><strong>Priya Sharma</strong><small>Sample Testimonial</small></div></div><div class="stars">★★★★★</div><p>“Ordered the Wireless Headphones and Smart LED Lamp together. The packaging was neat, delivery arrived on time, and the audio quality is great for the price.”</p></article>
+          <article class="testimonial"><div class="customer"><img class="avatar" src="https://i.pravatar.cc/100?img=12" alt=""><div><strong>Rohan Mehta</strong><small>Sample Testimonial</small></div></div><div class="stars">★★★★★</div><p>“Finding products without cluttered popups makes a big difference. Checkout was straightforward, and the Mechanical Keyboard feels solid for daily work.”</p></article>
+          <article class="testimonial"><div class="customer"><img class="avatar" src="https://i.pravatar.cc/100?img=44" alt=""><div><strong>Ananya Iyer</strong><small>Sample Testimonial</small></div></div><div class="stars">★★★★★</div><p>“Love the clean layout and transparent pricing. The Backpack fits my laptop comfortably and looks sharp for daily commutes.”</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="form-section" id="customer-form">
+      <div class="container form-wrap">
+        <div class="section-head"><h2>Stay Connected with ShopSphere</h2><p>Share your details and we'll keep you updated with new arrivals and collections.</p></div>
+        <form class="customer-form" id="customerForm">
+          <div class="field"><label for="customerName">Full Name</label><input id="customerName" name="name" type="text" placeholder="Enter your full name" autocomplete="name" required maxlength="100"></div>
+          <div class="field"><label for="customerEmail">Email Address</label><input id="customerEmail" name="email" type="email" placeholder="Enter your email address" autocomplete="email" required maxlength="254"></div>
+          <div class="field"><label for="customerPhone">Phone Number</label><input id="customerPhone" name="phone" type="tel" placeholder="Enter your phone number" autocomplete="tel" required maxlength="25"></div>
+          <button class="btn btn-orange form-submit" id="submitButton" type="submit">Submit Details</button>
+        </form>
+        <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+        <p class="form-note">Your details will be used to contact you about ShopSphere updates.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about"><a class="brand" href="#home"><span class="brand-mark">▣</span>ShopSphere</a><p>Making online shopping simple, convenient and enjoyable.</p></div>
+        <div class="footer-col"><h3>Quick Links</h3><a href="#home">Home</a><a href="#shop">Shop</a><a href="#about">About Us</a><a href="#contact">Contact</a></div>
+        <div class="footer-col"><h3>Customer Support</h3><a href="#contact">Help Center</a><a href="#contact">Shipping Information</a><a href="#contact">Returns and Refunds</a><a href="#contact">FAQs</a></div>
+        <div class="footer-col"><h3>Follow Us</h3><a href="#contact">Instagram</a><a href="#contact">Facebook</a><a href="#contact">YouTube</a></div>
+      </div>
+      <div class="copyright">© 2026 ShopSphere. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-panel" id="cartPanel" aria-label="Shopping cart" aria-hidden="true">
+    <div class="cart-top"><h2>Your Shopping Cart</h2><button class="cart-close" id="closeCart" aria-label="Close cart">✕</button></div>
+    <div id="cartItems"><p class="empty-cart">Your cart is empty.</p></div>
+    <div class="cart-total"><span>Total</span><span id="cartTotal">₹0</span></div>
+    <a href="#customer-form" class="btn btn-orange" id="cartContinue" style="width:100%">Continue</a>
+  </aside>
+
+  <script>
+    // Google Apps Script web app URL supplied for ShopSphere.
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzDnAXBE3El3fGWtebNDsj27xrU6ZgASJkUu_UmRXKKl6aWLvxEtl66KrE4l0W8OCFtVA/exec";
+
+    const products = [
+      { name: "Wireless Headphones", price: 1499 },
+      { name: "Smart Watch", price: 1999 },
+      { name: "Bluetooth Speaker", price: 999 },
+      { name: "Mechanical Keyboard", price: 799 },
+      { name: "Running Sneakers", price: 1799 },
+      { name: "Backpack", price: 1299 },
+      { name: "Smart LED Lamp", price: 699 },
+      { name: "Wireless Mouse", price: 499 }
+    ];
+
+    let cart = [];
+
+    // Mobile navigation
+    document.getElementById("menuToggle").addEventListener("click", () => {
+      document.getElementById("navLinks").classList.toggle("open");
+    });
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => document.getElementById("navLinks").classList.remove("open"));
+    });
+
+    // Product search
+    document.getElementById("searchInput").addEventListener("input", event => {
+      const query = event.target.value.trim().toLowerCase();
+      document.querySelectorAll(".product-card").forEach(card => {
+        card.style.display = card.dataset.name.toLowerCase().includes(query) ? "" : "none";
+      });
+    });
+
+    // Wishlist buttons
+    document.querySelectorAll(".wishlist").forEach(button => {
+      button.addEventListener("click", () => {
+        button.textContent = button.textContent.trim() === "♡" ? "♥" : "♡";
+        button.style.color = button.textContent === "♥" ? "#e05252" : "";
+      });
+    });
+
+    // Cart operations
+    document.querySelectorAll(".add-cart").forEach(button => {
+      button.addEventListener("click", () => {
+        const product = products[Number(button.dataset.product)];
+        const existing = cart.find(item => item.name === product.name);
+        if (existing) existing.quantity += 1;
+        else cart.push({ ...product, quantity: 1 });
+        renderCart();
+        button.textContent = "✓ Added";
+        setTimeout(() => button.textContent = "🛒 Add to Cart", 900);
+      });
+    });
+
+    function renderCart() {
+      const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+      const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      document.getElementById("cartCount").textContent = count;
+      document.getElementById("cartTotal").textContent = "₹" + total.toLocaleString("en-IN");
+      const cartItems = document.getElementById("cartItems");
+      if (!cart.length) {
+        cartItems.innerHTML = '<p class="empty-cart">Your cart is empty.</p>';
+        return;
+      }
+      cartItems.innerHTML = cart.map((item, index) => `
+        <div class="cart-line">
+          <div><strong>${item.name}</strong><small>₹${item.price.toLocaleString("en-IN")} × ${item.quantity}</small></div>
+          <div><strong>₹${(item.price * item.quantity).toLocaleString("en-IN")}</strong><br><button type="button" data-remove="${index}">Remove</button></div>
+        </div>
+      `).join("");
+      cartItems.querySelectorAll("[data-remove]").forEach(button => {
+        button.addEventListener("click", () => {
+          cart.splice(Number(button.dataset.remove), 1);
+          renderCart();
+        });
+      });
+    }
+
+    const cartPanel = document.getElementById("cartPanel");
+    const cartOverlay = document.getElementById("cartOverlay");
+    function openCart() {
+      cartPanel.classList.add("open");
+      cartOverlay.classList.add("show");
+      cartPanel.setAttribute("aria-hidden", "false");
+    }
+    function closeCart() {
+      cartPanel.classList.remove("open");
+      cartOverlay.classList.remove("show");
+      cartPanel.setAttribute("aria-hidden", "true");
+    }
+    document.getElementById("cartButton").addEventListener("click", openCart);
+    document.getElementById("closeCart").addEventListener("click", closeCart);
+    cartOverlay.addEventListener("click", closeCart);
+    document.getElementById("cartContinue").addEventListener("click", closeCart);
+
+    // Customer form -> Google Sheets through Apps Script.
+    // no-cors makes the response opaque, so the browser cannot verify
+    // whether the spreadsheet actually stored the row.
+    const customerForm = document.getElementById("customerForm");
+    const formMessage = document.getElementById("formMessage");
+    const submitButton = document.getElementById("submitButton");
+
+    function showSuccess() {
+      formMessage.textContent = "Thanks! Your details have been submitted.";
+      formMessage.style.color = "#176b42";
+      customerForm.reset();
+      submitButton.disabled = false;
+      submitButton.textContent = "Submit Details";
+    }
+
+    function showError() {
+      formMessage.textContent = "Something went wrong. Please try again.";
+      formMessage.style.color = "#b42318";
+      submitButton.disabled = false;
+      submitButton.textContent = "Submit Details";
+    }
+
+    customerForm.addEventListener("submit", event => {
+      event.preventDefault();
+
+      const name = document.getElementById("customerName").value.trim();
+      const email = document.getElementById("customerEmail").value.trim();
+      const phone = document.getElementById("customerPhone").value.trim();
+
+      if (!name || !email || !phone) {
+        formMessage.textContent = "Please complete all three fields.";
+        formMessage.style.color = "#b42318";
+        return;
+      }
+
+      const url = SCRIPT_URL + "?" + new URLSearchParams({ name, email, phone });
+
+      submitButton.disabled = true;
+      submitButton.textContent = "Submitting...";
+      formMessage.textContent = "";
+
+      fetch(url, { method: "GET", mode: "no-cors" })
+        .then(() => showSuccess())
+        .catch(() => showError());
+    });
+  </script>
+</body>
+</html>
